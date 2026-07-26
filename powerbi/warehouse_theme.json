@@ -1,0 +1,63 @@
+{
+  "name": "Warehouse Operations",
+  "dataColors": [
+    "#2D7FF9",
+    "#18A999",
+    "#F2B134",
+    "#E45756",
+    "#7A6FF0",
+    "#5B6B7A"
+  ],
+  "background": "#F4F7FB",
+  "foreground": "#172033",
+  "tableAccent": "#2D7FF9",
+  "visualStyles": {
+    "*": {
+      "*": {
+        "title": [
+          {
+            "show": true,
+            "fontFamily": "Segoe UI Semibold",
+            "fontSize": 12,
+            "fontColor": {
+              "solid": {
+                "color": "#172033"
+              }
+            }
+          }
+        ],
+        "background": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": false
+          }
+        ]
+      }
+    },
+    "card": {
+      "*": {
+        "labels": [
+          {
+            "fontFamily": "Segoe UI Semibold",
+            "fontSize": 24,
+            "color": {
+              "solid": {
+                "color": "#172033"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

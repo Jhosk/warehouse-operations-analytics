@@ -1,0 +1,58 @@
+-- Create a dedicated Measures table, then add these measures.
+
+Total Ordered Units =
+SUM ( po_reconciliation[quantity_ordered] )
+
+Total Received Units =
+SUM ( po_reconciliation[quantity_received] )
+
+Absolute Quantity Variance =
+SUMX (
+    po_reconciliation,
+    ABS ( po_reconciliation[variance] )
+)
+
+Receiving Accuracy % =
+MAX (
+    0,
+    1 - DIVIDE ( [Absolute Quantity Variance], [Total Ordered Units], 0 )
+)
+
+Exact Match Lines =
+CALCULATE (
+    COUNTROWS ( po_reconciliation ),
+    po_reconciliation[status] = "matched"
+)
+
+Exact Match Rate % =
+DIVIDE ( [Exact Match Lines], COUNTROWS ( po_reconciliation ), 0 )
+
+Exception Lines =
+CALCULATE (
+    COUNTROWS ( po_reconciliation ),
+    po_reconciliation[status] <> "matched"
+)
+
+Exception Rate % =
+DIVIDE ( [Exception Lines], COUNTROWS ( po_reconciliation ), 0 )
+
+Overdue PO Lines =
+COUNTROWS ( overdue_po_lines )
+
+Average Dock-to-Stock Hours =
+AVERAGE ( daily_throughput[average_dock_to_stock_hours] )
+
+Daily Units Received =
+SUM ( daily_throughput[units_received] )
+
+Vendor Accuracy % =
+AVERAGE ( vendor_performance[receiving_accuracy_pct] ) / 100
+
+Variance Units =
+SUM ( po_reconciliation[variance] )
+
+Accuracy Target % =
+0.98
+
+Accuracy Gap to Target =
+[Receiving Accuracy %] - [Accuracy Target %]
