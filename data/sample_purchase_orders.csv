@@ -1,0 +1,7 @@
+po_number,vendor,sku,quantity_ordered,expected_date
+PO-1001,Vendor North,SKU-A101,100,2026-06-01
+PO-1001,Vendor North,SKU-B202,50,2026-06-01
+PO-1002,Vendor Central,SKU-C303,80,2026-06-02
+PO-1003,Vendor Central,SKU-D404,40,2026-06-03
+PO-1004,Vendor West,SKU-E505,120,2026-06-04
+PO-1005,Vendor West,SKU-F606,60,2026-06-10
